@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIA Admin Dashboard — Vibrant Institute of Academics, Hisar</title>
+  <meta
+    name="description"
+    content="Academic operations and website content management portal for Vibrant Institute of Academics (VIA), Hisar."
+  />
+  <meta property="og:title" content="VIA Admin Dashboard — Vibrant Institute of Academics, Hisar" />
+  <meta
+    property="og:description"
+    content="Academic operations and website content management portal for Vibrant Institute of Academics (VIA), Hisar."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=Afacad+Flux:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner is-hidden" role="status" aria-live="polite">
+    <svg class="icon icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span id="toast-message" class="toast-message">Changes saved.</span>
+    <button type="button" id="toast-close-btn" class="toast-close" aria-label="Dismiss notification">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+        <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop is-hidden" aria-hidden="true"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation Rail -->
+    <aside id="sidebar-rail" class="sidebar-rail" aria-label="Primary Admin Navigation">
+      <div class="sidebar-top">
+        <!-- Brand Header -->
+        <div class="brand-header">
+          <div class="brand-lockup">
+            <div class="brand-mark">VIA</div>
+            <div class="brand-text">
+              <p class="brand-title">Vibrant Institute</p>
+              <p class="brand-subtitle">Hisar • Admin Portal</p>
+            </div>
+          </div>
+          <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+              <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="sidebar-nav" aria-label="Dashboard Sections">
+          <p class="nav-group-label">Workspace</p>
+
+          <button type="button" class="nav-item is-active" data-nav="overview" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="students">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Students Manager</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="courses">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Courses &amp; Fees</span>
+          </button>
+
+          <p class="nav-group-label nav-group-label-spaced">Website CMS</p>
+
+          <button type="button" class="nav-item" data-nav="director">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Director's Message</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="gallery">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Gallery &amp; Selections</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="brochure">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="14 2 14 8 20 8" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="16" y1="13" x2="8" y2="13" stroke-linecap="round" />
+              <line x1="16" y1="17" x2="8" y2="17" stroke-linecap="round" />
+            </svg>
+            <span>Brochure Manager</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="contact">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Contact &amp; Map</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Live Website & Reset Sample Data -->
+      <div class="sidebar-footer">
+        <div class="site-status-card">
+          <div class="site-status-row">
+            <span class="site-status-label">Live Website</span>
+            <span class="site-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online
+            </span>
+          </div>
+          <p class="site-status-domain">vibrantinstitutehisar.com</p>
+        </div>
+
+        <div class="reset-controls" id="reset-controls">
+          <button type="button" id="reset-trigger-btn" class="btn-sidebar-reset">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Reset Sample Data</span>
+          </button>
+          <div id="reset-confirm-row" class="reset-confirm-row is-hidden">
+            <button type="button" id="reset-confirm-btn" class="btn-reset-confirm">Confirm Reset</button>
+            <button type="button" id="reset-cancel-btn" class="btn-reset-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace-column">
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" id="sidebar-open-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round" />
+              <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round" />
+              <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="header-titles">
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">
+              Academic operations and website content summary for VIA, Hisar
+            </p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="session-badge">
+            <span class="session-label">Session:</span>
+            <span class="session-value tabular-nums">2026–27</span>
+          </div>
+          <button type="button" id="publish-site-btn" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" />
+            </svg>
+            <span>Publish Site</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="main-container">
+        <!-- ========================================================= -->
+        <!-- SECTION 1: OVERVIEW                                       -->
+        <!-- ========================================================= -->
+        <section id="section-overview" class="dashboard-section">
+          <!-- KPI Summary Cards -->
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <header class="kpi-header">
+                <h2 class="kpi-title">Total Students</h2>
+                <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </header>
+              <div class="kpi-body">
+                <p id="kpi-students-count" class="kpi-value tabular-nums">1,482</p>
+                <p id="kpi-students-sub" class="kpi-meta kpi-meta-primary tabular-nums">+48 enrolled this month</p>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <header class="kpi-header">
+                <h2 class="kpi-title">Active Courses &amp; Batches</h2>
+                <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </header>
+              <div class="kpi-body">
+                <p id="kpi-courses-count" class="kpi-value tabular-nums">18</p>
+                <p id="kpi-courses-sub" class="kpi-meta tabular-nums">15 published • 3 upcoming</p>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <header class="kpi-header">
+                <h2 class="kpi-title">Published Selections</h2>
+                <svg class="icon icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 22h16" stroke-linecap="round" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </header>
+              <div class="kpi-body">
+                <p id="kpi-selections-count" class="kpi-value tabular-nums">142</p>
+                <p class="kpi-meta kpi-meta-accent">JEE, NEET, CUET &amp; Boards</p>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <header class="kpi-header">
+                <h2 class="kpi-title">Brochure Status</h2>
+                <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline points="7 10 12 15 17 10" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="12" y1="15" x2="12" y2="3" stroke-linecap="round" />
+                </svg>
+              </header>
+              <div class="kpi-body">
+                <p id="kpi-brochure-status" class="kpi-value tabular-nums">2,840</p>
+                <p id="kpi-brochure-sub" class="kpi-meta tabular-nums">Live • Updated 04 Dec 2026</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick-Action Shortcuts -->
+          <div class="section-block">
+            <h2 class="section-heading">Quick Actions</h2>
+            <div class="quick-actions-grid">
+              <button type="button" id="quick-enroll-btn" class="card quick-action-card">
+                <header class="quick-action-header">
+                  <span class="quick-action-title">Enroll Student</span>
+                  <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="8.5" cy="7" r="4" />
+                    <line x1="20" y1="8" x2="20" y2="14" stroke-linecap="round" />
+                    <line x1="23" y1="11" x2="17" y2="11" stroke-linecap="round" />
+                  </svg>
+                </header>
+                <p class="quick-action-desc">Add student to Class 5–12 or JEE/NEET batch.</p>
+              </button>
+
+              <button type="button" data-jump="courses" class="card quick-action-card">
+                <header class="quick-action-header">
+                  <span class="quick-action-title">Manage Course Fees</span>
+                  <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </header>
+                <p class="quick-action-desc">Update batch timings, ₹ fees, or publish status.</p>
+              </button>
+
+              <button type="button" id="quick-topper-btn" class="card quick-action-card">
+                <header class="quick-action-header">
+                  <span class="quick-action-title">Post Topper Result</span>
+                  <svg class="icon icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="8" r="7" />
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </header>
+                <p class="quick-action-desc">Feature new rank holders and campus photos.</p>
+              </button>
+
+              <button type="button" data-jump="brochure" class="card quick-action-card">
+                <header class="quick-action-header">
+                  <span class="quick-action-title">Upload PDF Brochure</span>
+                  <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="14 2 14 8 20 8" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="12" y1="18" x2="12" y2="12" stroke-linecap="round" />
+                    <polyline points="9 15 12 12 15 15" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </header>
+                <p class="quick-action-desc">Replace live 2026–27 prospectus.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity Tables Grid -->
+          <div class="overview-tables-grid">
+            <!-- Recent Website Updates -->
+            <div class="overview-col-wide">
+              <div class="table-section-header">
+                <h2 class="section-heading">Recent Website Updates</h2>
+                <span class="muted-label">vibrantinstitutehisar.com</span>
+              </div>
+              <div class="card table-card">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Activity</th>
+                      <th scope="col">Module</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="text-right">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-updates-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Recent Enrollments -->
+            <div class="overview-col-narrow">
+              <div class="table-section-header">
+                <h2 class="section-heading">Recent Enrollments</h2>
+                <button type="button" data-jump="students" class="text-link-btn">View Directory</button>
+              </div>
+              <div class="card table-card">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Student</th>
+                      <th scope="col">Batch</th>
+                      <th scope="col" class="text-right">Fee</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-enrollments-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: STUDENTS MANAGER                               -->
+        <!-- ========================================================= -->
+        <section id="section-students" class="dashboard-section is-hidden">
+          <div class="section-header-bar">
+            <div>
+              <h2 class="section-heading">Student Directory</h2>
+              <p class="section-desc">
+                Search, filter by stream or batch, and manage student fee statuses and score highlights.
+              </p>
+            </div>
+            <button type="button" id="add-student-btn" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" stroke-linecap="round" />
+                <line x1="5" y1="12" x2="19" y2="12" stroke-linecap="round" />
+              </svg>
+              <span>Add Student</span>
+            </button>
+          </div>
+
+          <div class="card table-shell">
+            <!-- Search & Filters Toolbar -->
+            <div class="table-toolbar">
+              <div class="search-input-wrap">
+                <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+                </svg>
+                <input
+                  id="student-search"
+                  type="search"
+                  class="input input-search"
+                  placeholder="Search student name or Roll ID..."
+                  aria-label="Search student name or Roll ID"
+                />
+              </div>
+
+              <div class="filter-group">
+                <select id="student-batch-filter" class="select" aria-label="Filter by Class or Batch">
+                  <option value="all">All Classes &amp; Streams</option>
+                  <option value="Classes 5–12 Schooling + Coaching">Classes 5–12 Schooling + Coaching</option>
+                  <option value="Medical">Medical</option>
+                  <option value="Non-Medical">Non-Medical</option>
+                  <option value="Commerce">Commerce</option>
+                  <option value="Humanities">Humanities</option>
+                  <option value="JEE">JEE</option>
+                  <option value="NEET">NEET</option>
+                  <option value="CUET">CUET</option>
+                </select>
+
+                <select id="student-fee-filter" class="select" aria-label="Filter by Fee Status">
+                  <option value="all">All Fee Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Directory Table -->
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Roll / ID</th>
+                    <th scope="col">Student Name</th>
+                    <th scope="col">Class / Batch</th>
+                    <th scope="col">Parent Contact</th>
+                    <th scope="col">Fee Status</th>
+                    <th scope="col">Score / Result</th>
+                    <th scope="col" class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: COURSES & FEE MANAGER                          -->
+        <!-- ========================================================= -->
+        <section id="section-courses" class="dashboard-section is-hidden">
+          <div class="section-header-bar">
+            <div>
+              <h2 class="section-heading">Courses &amp; Fee Catalog</h2>
+              <p class="section-desc">
+                Configure course fees in INR (₹), batch timings, and website visibility.
+              </p>
+            </div>
+            <button type="button" id="new-course-btn" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" stroke-linecap="round" />
+                <line x1="5" y1="12" x2="19" y2="12" stroke-linecap="round" />
+              </svg>
+              <span>New Course</span>
+            </button>
+          </div>
+
+          <div class="courses-layout">
+            <!-- Course Catalog Table -->
+            <div class="card table-card courses-table-col">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Course Name</th>
+                    <th scope="col">Stream</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Fee (₹)</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="courses-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Add / Edit Course Form -->
+            <form id="course-form" class="card form-card courses-form-col">
+              <div class="form-card-header">
+                <h3 id="course-form-title" class="card-title">Add / Edit Course</h3>
+                <span class="sync-label">Website Sync</span>
+              </div>
+
+              <input type="hidden" id="course-edit-id" value="" />
+
+              <div class="field-group">
+                <label for="course-name" class="field-label">Course Name</label>
+                <input
+                  id="course-name"
+                  type="text"
+                  required
+                  class="input"
+                  placeholder="e.g., JEE Main + Advanced Target"
+                />
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label for="course-stream" class="field-label">Stream / Category</label>
+                  <select id="course-stream" class="select">
+                    <option value="Non-Medical / JEE">Non-Medical / JEE</option>
+                    <option value="Medical / NEET">Medical / NEET</option>
+                    <option value="Foundation (5–10)">Foundation (5–10)</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Humanities">Humanities</option>
+                    <option value="CUET">CUET</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="course-duration" class="field-label">Duration</label>
+                  <select id="course-duration" class="select">
+                    <option value="1 Year">1 Year</option>
+                    <option value="2 Years">2 Years</option>
+                    <option value="Foundation">Foundation</option>
+                    <option value="6 Months">6 Months</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label for="course-fee" class="field-label">Fee Amount (₹)</label>
+                  <input
+                    id="course-fee"
+                    type="number"
+                    min="0"
+                    required
+                    class="input tabular-nums"
+                    placeholder="85000"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="course-timings" class="field-label">Batch Timings</label>
+                  <input
+                    id="course-timings"
+                    type="text"
+                    required
+                    class="input"
+                    placeholder="08:00 AM – 01:30 PM"
+                  />
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input id="course-published" type="checkbox" checked />
+                <span>Publish course on vibrantinstitutehisar.com</span>
+              </label>
+
+              <div class="form-card-footer">
+                <button type="button" id="course-delete-btn" class="btn-text-danger is-hidden">Delete</button>
+                <div class="form-footer-actions">
+                  <button type="button" id="course-clear-btn" class="btn btn-outline">Clear</button>
+                  <button type="submit" class="btn btn-primary">Save Course</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: DIRECTOR'S MESSAGE & PROFILE                   -->
+        <!-- ========================================================= -->
+        <section id="section-director" class="dashboard-section is-hidden">
+          <div>
+            <h2 class="section-heading">Director's Message &amp; Profile</h2>
+            <p class="section-desc">
+              Update the leadership portrait, headline quote, and full welcome message displayed on the homepage.
+            </p>
+          </div>
+
+          <form id="director-form" class="director-layout">
+            <!-- Portrait Upload & Live Preview Card -->
+            <div class="card form-card director-portrait-col">
+              <h3 class="card-title">Portrait Photo</h3>
+              <div class="portrait-frame">
+                <img
+                  id="director-preview-img"
+                  src=""
+                  alt="Director portrait preview"
+                  referrerpolicy="no-referrer"
+                />
+                <div id="director-portrait-fallback" class="img-fallback is-hidden">
+                  <span>Portrait Preview</span>
+                </div>
+              </div>
+              <label class="btn btn-outline btn-full">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" />
+                </svg>
+                <span>Replace Portrait Photo</span>
+                <input id="director-portrait-input" type="file" accept="image/*" class="sr-only" />
+              </label>
+              <p class="helper-text">Recommended: Square 1:1 studio portrait, JPG or PNG up to 2 MB.</p>
+            </div>
+
+            <!-- Message Editor Fields -->
+            <div class="card form-card director-editor-col">
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label for="director-name" class="field-label">Director's Name</label>
+                  <input id="director-name" type="text" required class="input" />
+                </div>
+                <div class="field-group">
+                  <label for="director-title" class="field-label">Designation &amp; Title</label>
+                  <input id="director-title" type="text" required class="input" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="director-quote" class="field-label">Quote / Headline</label>
+                <input id="director-quote" type="text" required class="input" />
+              </div>
+
+              <div class="field-group">
+                <label for="director-message" class="field-label">Full Director's Message</label>
+                <textarea id="director-message" rows="6" required class="input textarea"></textarea>
+              </div>
+
+              <div class="form-card-footer form-card-footer-end">
+                <button type="button" id="director-draft-btn" class="btn btn-outline">Save Draft</button>
+                <button type="submit" class="btn btn-primary">Publish Message</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: GALLERY & SELECTIONS MANAGER                   -->
+        <!-- ========================================================= -->
+        <section id="section-gallery" class="dashboard-section is-hidden">
+          <div class="section-header-bar">
+            <div>
+              <h2 class="section-heading">Gallery &amp; Selections Manager</h2>
+              <p class="section-desc">
+                Manage campus event photos and feature student toppers on the website.
+              </p>
+            </div>
+            <div class="segmented-tabs" role="tablist" aria-label="Gallery and Selections views">
+              <button type="button" id="tab-btn-photos" role="tab" aria-selected="true" class="tab-btn is-active">
+                Campus Gallery
+              </button>
+              <button type="button" id="tab-btn-toppers" role="tab" aria-selected="false" class="tab-btn">
+                Selections &amp; Toppers
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-panel A: Campus Gallery -->
+          <div id="panel-gallery-photos" class="tab-panel">
+            <form id="gallery-form" class="card gallery-upload-form">
+              <div class="gallery-form-fields">
+                <div class="field-group">
+                  <label for="gallery-caption" class="field-label">Photo Caption</label>
+                  <input
+                    id="gallery-caption"
+                    type="text"
+                    required
+                    class="input"
+                    placeholder="e.g., Physics Lab Session"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="gallery-tag" class="field-label">Category Tag</label>
+                  <select id="gallery-tag" class="select">
+                    <option value="Campus">Campus</option>
+                    <option value="Labs">Labs</option>
+                    <option value="Events">Events</option>
+                    <option value="Classrooms">Classrooms</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="gallery-url" class="field-label">Image URL (or upload file)</label>
+                  <input
+                    id="gallery-url"
+                    type="url"
+                    class="input"
+                    placeholder="https://example.com/photo.jpg"
+                  />
+                </div>
+                <div class="field-group">
+                  <span class="field-label">Upload Image File</span>
+                  <label class="btn btn-outline btn-file">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span id="gallery-file-label">Choose File</span>
+                    <input id="gallery-file-input" type="file" accept="image/*" class="sr-only" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="gallery-form-actions">
+                <div id="gallery-live-preview" class="mini-preview is-hidden">
+                  <img id="gallery-live-preview-img" src="" alt="Selected gallery photo preview" />
+                  <span class="mini-preview-text">Ready to add</span>
+                </div>
+                <button type="submit" class="btn btn-primary">Add to Gallery</button>
+              </div>
+            </form>
+
+            <div id="gallery-grid" class="media-grid"></div>
+          </div>
+
+          <!-- Sub-panel B: Selections & Toppers -->
+          <div id="panel-gallery-toppers" class="tab-panel is-hidden">
+            <form id="topper-form" class="card topper-form">
+              <input type="hidden" id="topper-edit-id" value="" />
+              <div class="topper-form-grid">
+                <div class="field-group">
+                  <label for="topper-name" class="field-label">Student / Selection Title</label>
+                  <input
+                    id="topper-name"
+                    type="text"
+                    required
+                    class="input"
+                    placeholder="e.g., Kabir Jindal"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="topper-exam" class="field-label">Exam / Board</label>
+                  <input
+                    id="topper-exam"
+                    type="text"
+                    required
+                    class="input"
+                    placeholder="e.g., JEE Main / CBSE 12"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="topper-badge" class="field-label">Score / Rank Badge</label>
+                  <input
+                    id="topper-badge"
+                    type="text"
+                    required
+                    class="input"
+                    placeholder="e.g., 99.6 %ile / AIR 310"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="topper-year" class="field-label">Batch / Year</label>
+                  <input
+                    id="topper-year"
+                    type="text"
+                    required
+                    class="input"
+                    value="2026 Batch"
+                  />
+                </div>
+                <div class="field-group">
+                  <span class="field-label">Student / Result Photo</span>
+                  <label class="btn btn-outline btn-file">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
+                      <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round" />
+                      <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" />
+                    </svg>
+                    <span id="topper-file-label">Choose File</span>
+                    <input id="topper-file-input" type="file" accept="image/*" class="sr-only" />
+                  </label>
+                </div>
+                <div class="topper-submit-wrap">
+                  <button type="button" id="topper-cancel-btn" class="btn btn-outline is-hidden">Cancel</button>
+                  <button type="submit" id="topper-submit-btn" class="btn btn-primary">Add Topper</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="toppers-grid" class="media-grid"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 6: BROCHURE MANAGER                               -->
+        <!-- ========================================================= -->
+        <section id="section-brochure" class="dashboard-section is-hidden">
+          <div>
+            <h2 class="section-heading">Brochure Manager</h2>
+            <p class="section-desc">
+              Manage the official PDF prospectus available for download on vibrantinstitutehisar.com.
+            </p>
+          </div>
+
+          <div class="brochure-grid">
+            <!-- Current Live Brochure Card -->
+            <div class="card brochure-card" id="brochure-active-card">
+              <div class="brochure-head">
+                <div class="brochure-file-meta">
+                  <div class="pdf-icon-box">
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round" />
+                      <polyline points="14 2 14 8 20 8" stroke-linecap="round" stroke-linejoin="round" />
+                      <line x1="16" y1="13" x2="8" y2="13" stroke-linecap="round" />
+                      <line x1="16" y1="17" x2="8" y2="17" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div class="brochure-title-wrap">
+                    <h3 id="brochure-filename" class="card-title">VIA_Hisar_Prospectus_2026-27.pdf</h3>
+                    <p id="brochure-subtitle" class="helper-text">Active website download file</p>
+                  </div>
+                </div>
+                <span id="brochure-status-badge" class="badge badge-success">Live</span>
+              </div>
+
+              <div class="brochure-stats-grid">
+                <div>
+                  <p class="field-label-muted">Upload Date</p>
+                  <p id="brochure-date" class="stat-value tabular-nums">04 Dec 2026</p>
+                </div>
+                <div>
+                  <p class="field-label-muted">File Size</p>
+                  <p id="brochure-size" class="stat-value mono tabular-nums">4.8 MB</p>
+                </div>
+                <div>
+                  <p class="field-label-muted">Downloads</p>
+                  <p id="brochure-downloads" class="stat-value tabular-nums">2,840</p>
+                </div>
+              </div>
+
+              <div class="brochure-card-footer">
+                <button type="button" id="brochure-download-btn" class="btn btn-primary">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="7 10 12 15 17 10" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="12" y1="15" x2="12" y2="3" stroke-linecap="round" />
+                  </svg>
+                  <span>Download PDF</span>
+                </button>
+                <div class="brochure-secondary-actions">
+                  <button type="button" id="brochure-copy-btn" class="btn btn-outline">Copy Link</button>
+                  <button type="button" id="brochure-remove-btn" class="btn-text-danger">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload New PDF Brochure Card -->
+            <div class="card brochure-card">
+              <h3 class="card-title">Upload New PDF Brochure</h3>
+              <label id="brochure-dropzone" class="dropzone">
+                <svg class="icon icon-xl icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="16 16 12 12 8 16" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="12" y1="12" x2="12" y2="21" stroke-linecap="round" />
+                  <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="dropzone-title">Select or drop PDF file to replace live brochure</span>
+                <span class="helper-text">PDF only • Max 15 MB</span>
+                <input id="brochure-file-input" type="file" accept="application/pdf,.pdf" class="sr-only" />
+              </label>
+
+              <div class="form-card-footer form-card-footer-end">
+                <button type="button" id="brochure-publish-btn" class="btn btn-primary">Verify &amp; Publish Brochure</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 7: CONTACT & MAP SETTINGS                         -->
+        <!-- ========================================================= -->
+        <section id="section-contact" class="dashboard-section is-hidden">
+          <div>
+            <h2 class="section-heading">Contact &amp; Map Settings</h2>
+            <p class="section-desc">
+              Edit public contact numbers, campus address, and Google Maps link / embed URL for Hisar.
+            </p>
+          </div>
+
+          <form id="contact-form" class="contact-layout">
+            <div class="card form-card contact-form-col">
+              <div class="field-group">
+                <label for="contact-name" class="field-label">Institute Name</label>
+                <input id="contact-name" type="text" required class="input" />
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label for="contact-phone-1" class="field-label">Primary Phone Number</label>
+                  <input id="contact-phone-1" type="text" required class="input tabular-nums" />
+                </div>
+                <div class="field-group">
+                  <label for="contact-phone-2" class="field-label">Secondary Phone Number</label>
+                  <input id="contact-phone-2" type="text" class="input tabular-nums" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="contact-email" class="field-label">Official Email</label>
+                <input id="contact-email" type="email" required class="input" />
+              </div>
+
+              <div class="field-group">
+                <label for="contact-address" class="field-label">Campus Address</label>
+                <input id="contact-address" type="text" required class="input" />
+              </div>
+
+              <div class="field-group">
+                <label for="contact-map-url" class="field-label">Google Maps Link / Embed URL</label>
+                <input id="contact-map-url" type="url" required class="input mono" />
+              </div>
+
+              <div class="form-card-footer form-card-footer-end">
+                <button type="submit" class="btn btn-primary">Save &amp; Publish Contact Info</button>
+              </div>
+            </div>
+
+            <!-- Live Map Preview & Summary Card -->
+            <div class="card form-card contact-preview-col">
+              <div class="preview-header">
+                <h3 class="card-title">Live Map Preview</h3>
+                <span class="badge badge-success">Sector 4, Hisar</span>
+              </div>
+
+              <div id="map-preview-container" class="map-preview-box">
+                <svg class="map-grid-svg" viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="260" fill="#EFF2EB" />
+                  <path d="M0 70H400M0 150H400M0 215H400M95 0V260M210 0V260M315 0V260" stroke="#CBD5E1" stroke-width="2" />
+                  <path d="M0 110L400 95" stroke="#9EACC1" stroke-width="4" />
+                  <rect x="115" y="120" width="75" height="65" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                  <rect x="230" y="35" width="65" height="45" rx="4" fill="#FFFFFF" stroke="#E2E8F0" />
+                </svg>
+                <iframe
+                  id="map-embed-iframe"
+                  class="map-embed-iframe is-hidden"
+                  title="Campus Google Map Preview"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <div id="map-pin-overlay" class="map-pin-overlay">
+                  <a id="map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="map-pin-card">
+                    <svg class="icon icon-lg icon-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                    </svg>
+                    <div class="map-pin-text">
+                      <p id="preview-institute-name" class="map-pin-title">Vibrant Institute of Academics (VIA)</p>
+                      <p id="preview-address" class="map-pin-address">1558, Sec-4, Hisar, Haryana</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-summary-list">
+                <div class="contact-summary-item">
+                  <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="preview-phones" class="tabular-nums">+91 96716 10611 • +91 99922 10611</span>
+                </div>
+                <div class="contact-summary-item">
+                  <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="preview-email">contact@vibrantinstitutehisar.com</span>
+                </div>
+                <div class="contact-summary-item">
+                  <svg class="icon icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke-linecap="round" stroke-linejoin="round" />
+                    <polyline points="15 3 21 3 21 9" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="10" y1="14" x2="21" y2="3" stroke-linecap="round" />
+                  </svg>
+                  <a id="preview-map-anchor" href="https://maps.google.com/?q=1558+Sector+4+Hisar+Haryana" target="_blank" rel="noopener noreferrer" class="text-link">
+                    Open Campus Location in Google Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER DRAWER: ADD / EDIT STUDENT                     -->
+  <!-- ========================================================= -->
+  <div id="student-drawer-backdrop" class="drawer-backdrop is-hidden">
+    <div role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="drawer-panel">
+      <form id="student-form" class="drawer-form">
+        <div class="drawer-header">
+          <h2 id="drawer-title" class="section-heading">Add Student</h2>
+          <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close drawer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+              <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <input type="hidden" id="edit-student-id" value="" />
+
+        <div class="field-group">
+          <label for="stu-name" class="field-label">Student Name</label>
+          <input id="stu-name" type="text" required class="input" placeholder="e.g., Aarav Sharma" />
+        </div>
+
+        <div class="field-group">
+          <label for="stu-roll" class="field-label">Roll / ID</label>
+          <input id="stu-roll" type="text" required class="input mono" placeholder="e.g., VIA-26-109" />
+        </div>
+
+        <div class="field-group">
+          <label for="stu-batch" class="field-label">Class / Batch</label>
+          <select id="stu-batch" class="select">
+            <option value="Classes 5–12 Schooling + Coaching">Classes 5–12 Schooling + Coaching</option>
+            <option value="Medical">Medical</option>
+            <option value="Non-Medical">Non-Medical</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Humanities">Humanities</option>
+            <option value="JEE">JEE</option>
+            <option value="NEET">NEET</option>
+            <option value="CUET">CUET</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="stu-contact" class="field-label">Parent Contact</label>
+          <input id="stu-contact" type="text" required class="input tabular-nums" placeholder="+91 98120 44110" />
+        </div>
+
+        <div class="field-group">
+          <label for="stu-fee" class="field-label">Fee Status</label>
+          <select id="stu-fee" class="select">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="stu-score" class="field-label">Score / Result</label>
+          <input id="stu-score" type="text" class="input" placeholder="e.g., 99.4%ile JEE Mock" />
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" id="drawer-delete-btn" class="btn-text-danger is-hidden">Remove Student</button>
+          <div class="drawer-footer-actions">
+            <button type="button" id="drawer-cancel-btn" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Student</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

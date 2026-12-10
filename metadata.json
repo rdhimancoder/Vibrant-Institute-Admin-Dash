@@ -1,0 +1,6 @@
+{
+  "name": "VIA Admin Dashboard",
+  "description": "Academic operations and website content management portal for Vibrant Institute of Academics (VIA), Hisar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

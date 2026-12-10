@@ -1,0 +1,1309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIA Admin Dashboard — Vibrant Institute of Academics, Hisar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37e26848f5e70588===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5EC',
+        'on-primary-container': '#00391A',
+        'secondary': '#0F1E2E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#233142',
+        'on-secondary-container': '#D5E4FA',
+        'accent': '#B45309',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'surface': '#F4F6F8',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#EFF2EB',
+        'on-surface': '#0F1E2E',
+        'on-surface-variant': '#516072',
+        'outline': '#E2E8F0',
+        'outline-strong': '#9EACC1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C3FFCE',
+        'on-success-container': '#00210D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Encode Sans"', 'sans-serif'],
+        'headline': ['"Encode Sans"', 'sans-serif'],
+        'title': ['"Encode Sans"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&amp;family=Afacad+Flux:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-secondary text-on-secondary px-4 py-3 rounded-md border border-secondary-container shadow-lg flex items-center gap-3 max-w-md">
+    <span class="material-symbols-outlined text-success-container text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-body text-body-sm text-on-secondary" data-design-text-token="body-sm">Changes published to vibrantinstitutehisar.com</span>
+    <button type="button" onclick="hideToast()" aria-label="Dismiss notification" class="ml-2 text-on-secondary-container hover:text-on-secondary">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <!-- Tablet Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-30 bg-secondary/60 lg:hidden"></div>
+
+  <!-- App Shell -->
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Left Sidebar Navigation Rail -->
+    <aside id="sidebar-rail" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-secondary text-on-secondary flex flex-col justify-between border-r border-secondary-container transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-5 py-5 border-b border-secondary-container flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center shrink-0 border border-primary-container/20">
+              <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">VIA</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-headline text-title-md text-on-secondary leading-tight" data-design-text-token="title-md">Vibrant Institute</p>
+              <p class="font-body text-label-sm text-on-secondary-container" data-design-text-token="label-sm">Hisar • Admin Portal</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden text-on-secondary-container hover:text-on-secondary p-1 rounded">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Primary Admin Navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-2 pb-1 font-label text-label-sm text-on-secondary-container uppercase" data-design-text-token="label-sm">Workspace</p>
+
+          <button type="button" data-nav="overview" onclick="switchSection(&#39;overview&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </button>
+
+          <button type="button" data-nav="students" onclick="switchSection(&#39;students&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-secondary-container hover:bg-secondary-container hover:text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Students Manager</span>
+          </button>
+
+          <button type="button" data-nav="courses" onclick="switchSection(&#39;courses&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-secondary-container hover:bg-secondary-container hover:text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Courses &amp; Fees</span>
+          </button>
+
+          <p class="px-3 pt-4 pb-1 font-label text-label-sm text-on-secondary-container uppercase" data-design-text-token="label-sm">Website CMS</p>
+
+          <button type="button" data-nav="director" onclick="switchSection(&#39;director&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-secondary-container hover:bg-secondary-container hover:text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Director&#39;s Message</span>
+          </button>
+
+          <button type="button" data-nav="gallery" onclick="switchSection(&#39;gallery&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-secondary-container hover:bg-secondary-container hover:text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Gallery &amp; Selections</span>
+          </button>
+
+          <button type="button" data-nav="brochure" onclick="switchSection(&#39;brochure&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-secondary-container hover:bg-secondary-container hover:text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Brochure Manager</span>
+          </button>
+
+          <button type="button" data-nav="contact" onclick="switchSection(&#39;contact&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-secondary-container hover:bg-secondary-container hover:text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact &amp; Map</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Website Status -->
+      <div class="p-4 border-t border-secondary-container">
+        <div class="bg-secondary-container rounded-md p-3 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-on-secondary" data-design-text-token="label-sm">Live Website</span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-success-container" data-design-text-token="label-sm">
+              <span class="w-2 h-2 rounded-full bg-success-container" aria-hidden="true"></span>
+              Online
+            </span>
+          </div>
+          <p class="font-mono text-mono-sm text-on-secondary-container truncate" data-design-text-token="mono-sm">vibrantinstitutehisar.com</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header Bar -->
+      <header class="bg-surface-card border-b border-outline px-6 py-4 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 id="page-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Overview</h1>
+            <p id="page-subtitle" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Academic operations and website content summary for VIA, Hisar</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-surface border border-outline">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Session:</span>
+            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2026–27</span>
+          </div>
+          <button type="button" onclick="showToast(&#39;All pending CMS changes synced to vibrantinstitutehisar.com&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg">Publish Site</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="p-6 pb-24 flex-1 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: OVERVIEW / DASHBOARD HOME                      -->
+        <!-- ========================================================= -->
+        <section id="section-overview" class="dashboard-section flex flex-col gap-6">
+
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Total Students</h2>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">groups</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <p class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">1,482</p>
+                <p class="font-body text-body-sm text-primary tabular-nums" data-design-text-token="body-sm">+48 enrolled this month</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Active Courses &amp; Batches</h2>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">menu_book</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <p class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">18</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">15 published • 3 upcoming</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Published Selections</h2>
+                <span class="material-symbols-outlined text-accent text-[22px]" aria-hidden="true">emoji_events</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <p class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">142</p>
+                <p class="font-body text-body-sm text-accent tabular-nums" data-design-text-token="body-sm">JEE, NEET, CUET &amp; Boards</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Brochure Downloads</h2>
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">download</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <p class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">2,840</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Updated 04 Dec 2026</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick-Action Shortcuts -->
+          <div class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Quick Actions</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+              <button type="button" onclick="switchSection(&#39;students&#39;); openStudentDrawer();" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md p-4 text-left flex flex-col justify-between gap-2 hover:border-primary transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Enroll Student</span>
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">person_add</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Add student to Class 5–12 or JEE/NEET batch.</p>
+              </button>
+
+              <button type="button" onclick="switchSection(&#39;courses&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md p-4 text-left flex flex-col justify-between gap-2 hover:border-primary transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Manage Course Fees</span>
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">currency_rupee</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Update batch timings, ₹ fees, or publish status.</p>
+              </button>
+
+              <button type="button" onclick="switchSection(&#39;gallery&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md p-4 text-left flex flex-col justify-between gap-2 hover:border-primary transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Post Topper Result</span>
+                  <span class="material-symbols-outlined text-accent text-[20px]" aria-hidden="true">workspace_premium</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Feature new rank holders and campus photos.</p>
+              </button>
+
+              <button type="button" onclick="switchSection(&#39;brochure&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md p-4 text-left flex flex-col justify-between gap-2 hover:border-primary transition-colors duration-state-change h-full">
+                <header class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Upload PDF Brochure</span>
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">upload_file</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">Replace live 2026–27 prospectus.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Activity Tables Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Recent Website & CMS Updates -->
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Website Updates</h2>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">vibrantinstitutehisar.com</span>
+              </div>
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-card border border-outline rounded-md overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface border-b border-outline">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Activity</span></th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Module</span></th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Status</span></th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Date</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline">
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Published JEE Main Session 1 Toppers</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Selections</span></td>
+                      <td class="px-4 py-3"><span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span data-design-text-token="label-sm">Live</span></span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">09 Dec 2026</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Updated NEET Dropper Batch Fee (₹88,000)</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Courses &amp; Fees</span></td>
+                      <td class="px-4 py-3"><span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span data-design-text-token="label-sm">Live</span></span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">07 Dec 2026</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Uploaded VIA Prospectus 2026–27 PDF</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Brochure</span></td>
+                      <td class="px-4 py-3"><span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span data-design-text-token="label-sm">Live</span></span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">04 Dec 2026</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Drafted CUET Humanities Crash Course</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Courses &amp; Fees</span></td>
+                      <td class="px-4 py-3"><span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm"><span data-design-text-token="label-sm">Draft</span></span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">02 Dec 2026</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Fee & Enrollment Snapshot -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Enrollments</h2>
+                <button type="button" onclick="switchSection(&#39;students&#39;)" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">View Directory</button>
+              </div>
+              <div class="bg-surface-card border border-outline rounded-md overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface border-b border-outline">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Student</span></th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Batch</span></th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Fee</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline">
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Aarav Sharma</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Non-Medical / JEE</span></td>
+                      <td class="px-4 py-3 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span data-design-text-token="label-sm">Paid</span></span></td>
+                    </tr>
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Ananya Verma</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Medical / NEET</span></td>
+                      <td class="px-4 py-3 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"><span data-design-text-token="label-sm">Paid</span></span></td>
+                    </tr>
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Ishaan Malik</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Class 10 Foundation</span></td>
+                      <td class="px-4 py-3 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm"><span data-design-text-token="label-sm">Pending</span></span></td>
+                    </tr>
+                    <tr class="hover:bg-surface transition-colors duration-state-change">
+                      <td class="px-4 py-3 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Diya Sangwan</span></td>
+                      <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Commerce + CUET</span></td>
+                      <td class="px-4 py-3 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm"><span data-design-text-token="label-sm">Overdue</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: STUDENTS MANAGER                               -->
+        <!-- ========================================================= -->
+        <section id="section-students" class="dashboard-section hidden flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Student Directory</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Search, filter by stream or batch, and manage student fee statuses and score highlights.</p>
+            </div>
+            <button type="button" onclick="openStudentDrawer()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Student</span>
+            </button>
+          </div>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-card border border-outline rounded-md overflow-hidden">
+            <!-- Search & Filters Toolbar -->
+            <div class="p-4 border-b border-outline flex flex-wrap items-center justify-between gap-3">
+              <div class="relative w-full sm:w-72">
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="student-search" type="search" oninput="filterStudents()" placeholder="Search student name or Roll ID..." class="w-full pl-9 pr-3 py-2 rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="student-batch-filter" onchange="filterStudents()" aria-label="Filter by Class or Batch" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface py-2 pl-3 pr-8 focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">All Classes &amp; Streams</option>
+                  <option value="Class 5–12 Schooling + Coaching">Class 5–12 Schooling + Coaching</option>
+                  <option value="Medical">Medical (NEET)</option>
+                  <option value="Non-Medical">Non-Medical (JEE)</option>
+                  <option value="Commerce">Commerce</option>
+                  <option value="Humanities">Humanities</option>
+                  <option value="CUET">CUET</option>
+                </select>
+                <select id="student-fee-filter" onchange="filterStudents()" aria-label="Filter by Fee Status" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface py-2 pl-3 pr-8 focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">All Fee Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Directory Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface border-b border-outline">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Roll / ID</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Student Name</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Class / Batch</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Parent Contact</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Fee Status</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Score Highlight</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody" class="divide-y divide-outline">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: COURSES & FEE MANAGER                          -->
+        <!-- ========================================================= -->
+        <section id="section-courses" class="dashboard-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Courses &amp; Fee Catalog</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Configure course fees in INR (₹), batch timings, and website visibility.</p>
+            </div>
+            <button type="button" onclick="resetCourseForm()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New Course</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Course Catalog Table -->
+            <div class="xl:col-span-8 bg-surface-card border border-outline rounded-md overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface border-b border-outline">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Course Name</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Stream</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Duration</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Fee (₹)</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Status</span></th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody id="courses-tbody" class="divide-y divide-outline">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Add / Edit Course Form -->
+            <form id="course-form" onsubmit="saveCourse(event)" class="xl:col-span-4 bg-surface-card border border-outline rounded-md p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-outline pb-3">
+                <h3 id="course-form-title" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Add / Edit Course</h3>
+                <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Website Sync</span>
+              </div>
+
+              <input type="hidden" id="course-id" value>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="course-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Course Name</label>
+                <input id="course-name" type="text" required placeholder="e.g., JEE Main + Advanced Target" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="course-stream" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Stream / Category</label>
+                  <select id="course-stream" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="Non-Medical / JEE">Non-Medical / JEE</option>
+                    <option value="Medical / NEET">Medical / NEET</option>
+                    <option value="Foundation (5–10)">Foundation (5–10)</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Humanities">Humanities</option>
+                    <option value="CUET">CUET</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="course-duration" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Duration</label>
+                  <select id="course-duration" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="1 Year">1 Year</option>
+                    <option value="2 Years">2 Years</option>
+                    <option value="Foundation">Foundation</option>
+                    <option value="6 Months">6 Months</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="course-fee" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Fee Amount (₹)</label>
+                  <input id="course-fee" type="number" required placeholder="85000" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2 tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="course-timings" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Batch Timings</label>
+                  <input id="course-timings" type="text" required placeholder="08:00 AM – 01:30 PM" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+                <input id="course-published" type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Publish course on vibrantinstitutehisar.com</span>
+              </label>
+
+              <div class="pt-2 flex items-center justify-end gap-2 border-t border-outline">
+                <button type="button" onclick="resetCourseForm()" class="px-3 py-2 rounded border border-outline text-on-surface font-label text-label-sm hover:bg-surface">Clear</button>
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">Save Course</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: DIRECTOR'S MESSAGE & PROFILE                   -->
+        <!-- ========================================================= -->
+        <section id="section-director" class="dashboard-section hidden flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Director&#39;s Message &amp; Profile</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Update the leadership portrait, headline quote, and full welcome message displayed on the homepage.</p>
+          </div>
+
+          <form onsubmit="event.preventDefault(); showToast(&#39;Director\&#39;s Message &amp; Profile published to vibrantinstitutehisar.com&#39;);" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Portrait Upload & Live Preview Card -->
+            <div class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-5 flex flex-col gap-4">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Portrait Photo</h3>
+              <div class="aspect-square w-full rounded-md overflow-hidden border border-outline bg-surface">
+                <img id="director-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCqdyPzPympruLziRP1cRSvWZbZaYI1mv1MEKOh6PMcNbjurlO85xDfkPcM4FxBVNTKjgyC6MdpqJrEsbu0BcfgmYgkU3lnVBLKVW0RyqB9fJ7YrgAa9vR7BCZbMdZtaz8M3vXfcSFYf6ZpYeUCZPZ2qspbZqSJ4Zcx-o39W-M5jeGZVJYOyUu_7YYDbR3GHT2kI1GZpoHkDqy3QC01_cbdov8Efihm_reGZuQ4a_KA9lW0U1lfnvkbKrmX" alt="Director portrait preview" class="w-full h-full object-cover" data-stitch-original-src="8d6c320b8fee1755===../../images/director_portrait.jpg">
+              </div>
+              <label class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline text-on-surface font-label text-label-lg hover:bg-surface cursor-pointer transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                <span data-design-text-token="label-lg">Replace Portrait Photo</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewImage(this, &#39;director-preview-img&#39;, &#39;Director portrait updated&#39;)">
+              </label>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Recommended: Square 1:1 studio portrait, JPG or PNG up to 2 MB.</p>
+            </div>
+
+            <!-- Message Editor Fields -->
+            <div class="lg:col-span-8 bg-surface-card border border-outline rounded-md p-6 flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="director-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Director&#39;s Name</label>
+                  <input id="director-name" type="text" value="Dr. Rajeshwar Singh Chauhan" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="director-title" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Designation &amp; Title</label>
+                  <input id="director-title" type="text" value="Founder &amp; Academic Director, VIA Hisar" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="director-quote" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Quote / Headline</label>
+                <input id="director-quote" type="text" value="Consistent mentorship and conceptual clarity turn Hisar&#39;s ambition into national ranks." class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="director-message" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Full Director&#39;s Message</label>
+                <textarea id="director-message" rows="6" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 focus:border-primary focus:ring-1 focus:ring-primary">At Vibrant Institute of Academics, our mission has always been simple: deliver rigorous board-level schooling alongside focused JEE, NEET, and CUET preparation under one roof in Hisar. Every student receives structured doubt-clearing, weekly performance analytics, and personal faculty guidance so parents stay informed at every milestone.</textarea>
+              </div>
+
+              <div class="pt-3 border-t border-outline flex items-center justify-end gap-3">
+                <button type="button" onclick="showToast(&#39;Director\&#39;s Message saved as draft&#39;)" class="px-4 py-2 rounded border border-outline text-on-surface font-label text-label-lg hover:bg-surface">Save Draft</button>
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">Publish Message</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: GALLERY & SELECTIONS MANAGER                   -->
+        <!-- ========================================================= -->
+        <section id="section-gallery" class="dashboard-section hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Gallery &amp; Selections Manager</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Manage campus event photos and feature student toppers on the website.</p>
+            </div>
+            <div class="inline-flex rounded-md border border-outline bg-surface-card p-1 gap-1">
+              <button type="button" id="tab-btn-gallery" onclick="switchGalleryTab(&#39;photos&#39;)" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">Campus Gallery</button>
+              <button type="button" id="tab-btn-toppers" onclick="switchGalleryTab(&#39;toppers&#39;)" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Selections &amp; Toppers</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel A: Gallery Update -->
+          <div id="panel-gallery-photos" class="flex flex-col gap-5">
+            <div class="bg-surface-card border border-outline rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Upload Campus or Event Photo</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Add a caption and category tag, then reorder or remove photos below.</p>
+              </div>
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container cursor-pointer transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span>
+                <span data-design-text-token="label-lg">Upload Photo</span>
+                <input type="file" accept="image/*" class="hidden" onchange="showToast(&#39;New campus photo added to Gallery queue&#39;)">
+              </label>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Sub-panel B: Selections & Toppers Upload -->
+          <div id="panel-gallery-toppers" class="hidden flex-col gap-6">
+            <form onsubmit="addTopper(event)" class="bg-surface-card border border-outline rounded-md p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <label for="topper-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Student / Selection Title</label>
+                <input id="topper-name" type="text" required placeholder="e.g., Kabir Jindal" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2">
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1.5">
+                <label for="topper-badge" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Exam / Rank / Score Badge</label>
+                <input id="topper-badge" type="text" required placeholder="e.g., JEE Main 99.6 %ile" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2">
+              </div>
+              <div class="md:col-span-2 flex flex-col gap-1.5">
+                <label for="topper-year" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Year / Batch</label>
+                <input id="topper-year" type="text" required value="2026 Batch" class="rounded border border-outline-strong text-body-sm bg-surface-card text-on-surface px-3 py-2">
+              </div>
+              <div class="md:col-span-2 flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Portrait / Result</span>
+                <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-outline-strong text-body-sm text-on-surface hover:bg-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                  <span>Choose File</span>
+                  <input type="file" accept="image/*" class="hidden">
+                </label>
+              </div>
+              <div class="md:col-span-2">
+                <button type="submit" class="w-full px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">Add Topper</button>
+              </div>
+            </form>
+
+            <div id="toppers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 6: BROCHURE MANAGER                               -->
+        <!-- ========================================================= -->
+        <section id="section-brochure" class="dashboard-section hidden flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Brochure Manager</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Manage the official PDF prospectus available for download on vibrantinstitutehisar.com.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Current Live Brochure Card -->
+            <div class="lg:col-span-6 bg-surface-card border border-outline rounded-md p-6 flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">picture_as_pdf</span>
+                  </div>
+                  <div>
+                    <h3 id="brochure-filename" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">VIA_Hisar_Prospectus_2026-27.pdf</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Active website download file</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Live</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Upload Date</p>
+                  <p id="brochure-date" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">04 Dec 2026</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">File Size</p>
+                  <p id="brochure-size" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">4.8 MB</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Downloads</p>
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2,840</p>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-outline flex items-center justify-between gap-3">
+                <span class="font-body text-body-sm text-primary flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  Enabled for public website visitors
+                </span>
+                <button type="button" onclick="showToast(&#39;Public download link copied to clipboard&#39;)" class="px-3 py-1.5 rounded border border-outline text-on-surface font-label text-label-sm hover:bg-surface">Copy Link</button>
+              </div>
+            </div>
+
+            <!-- Upload New PDF Brochure Card -->
+            <div class="lg:col-span-6 bg-surface-card border border-outline rounded-md p-6 flex flex-col gap-4">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Upload New PDF Brochure</h3>
+              <label class="border-2 border-dashed border-outline-strong rounded-md p-8 flex flex-col items-center justify-center text-center gap-2 hover:border-primary cursor-pointer bg-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-primary text-[32px]" aria-hidden="true">cloud_upload</span>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Select PDF file to replace live brochure</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PDF only • Max 15 MB</span>
+                <input type="file" accept="application/pdf" class="hidden" onchange="handleBrochureUpload(this)">
+              </label>
+              <div class="flex items-center justify-end gap-3 pt-2">
+                <button type="button" onclick="showToast(&#39;Live brochure status verified on vibrantinstitutehisar.com&#39;)" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">Publish Brochure</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 7: CONTACT & MAP SETTINGS                         -->
+        <!-- ========================================================= -->
+        <section id="section-contact" class="dashboard-section hidden flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Contact &amp; Map Settings</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Edit public contact numbers, campus address, and Google Maps embed link for Hisar.</p>
+          </div>
+
+          <form onsubmit="event.preventDefault(); showToast(&#39;Contact &amp; Map settings published to vibrantinstitutehisar.com&#39;);" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 bg-surface-card border border-outline rounded-md p-6 flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Institute Name</label>
+                <input id="contact-name" type="text" value="Vibrant Institute of Academics (VIA)" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-phone-1" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Primary Phone Number</label>
+                  <input id="contact-phone-1" type="text" value="+91 96716 10611" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 tabular-nums">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-phone-2" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Secondary Phone Number</label>
+                  <input id="contact-phone-2" type="text" value="+91 99922 10611" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 tabular-nums">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-email" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Official Email</label>
+                <input id="contact-email" type="email" value="contact@vibrantinstitutehisar.com" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-address" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Campus Address</label>
+                <input id="contact-address" type="text" value="1558, Sec-4, Hisar, Haryana" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-map-url" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Google Maps Embed / Share Link</label>
+                <input id="contact-map-url" type="url" value="https://maps.google.com/?q=1558+Sector+4+Hisar+Haryana" class="rounded border border-outline-strong text-body-sm font-mono bg-surface-card text-on-surface px-3 py-2">
+              </div>
+
+              <div class="pt-3 border-t border-outline flex items-center justify-end gap-3">
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">Save &amp; Publish Contact Info</button>
+              </div>
+            </div>
+
+            <!-- Live Map Preview Box -->
+            <div class="lg:col-span-5 bg-surface-card border border-outline rounded-md p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Live Map Preview</h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sector 4, Hisar</span>
+              </div>
+
+              <div class="relative h-64 rounded-md border border-outline bg-surface overflow-hidden flex items-center justify-center">
+                <!-- Stylized Architectural Map Grid -->
+                <svg class="w-full h-full text-outline" viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="260" fill="#EFF2EB"></rect>
+                  <path d="M0 70H400M0 150H400M0 215H400M95 0V260M210 0V260M315 0V260" stroke="#CBD5E1" stroke-width="2"></path>
+                  <path d="M0 110L400 95" stroke="#9EACC1" stroke-width="4"></path>
+                  <rect x="115" y="120" width="75" height="65" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <rect x="230" y="35" width="65" height="45" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                  <div class="bg-surface-card border border-outline rounded-md px-4 py-3 shadow-md flex items-center gap-3 max-w-xs">
+                    <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+                    <div>
+                      <p class="font-title text-title-md text-on-surface leading-tight">Vibrant Institute (VIA)</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">1558, Sec-4, Hisar, Haryana</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">call</span>
+                  <span class="tabular-nums">+91 96716 10611 • +91 99922 10611</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">mail</span>
+                  <span>contact@vibrantinstitutehisar.com</span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER DRAWER: ADD / EDIT STUDENT                     -->
+  <!-- ========================================================= -->
+  <div id="student-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-secondary/50 flex justify-end">
+    <div role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md bg-surface-card min-h-screen border-l border-outline p-6 flex flex-col justify-between overflow-y-auto">
+      <form id="student-form" onsubmit="saveStudent(event)" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between pb-4 border-b border-outline">
+          <h2 id="drawer-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add Student</h2>
+          <button type="button" onclick="closeStudentDrawer()" aria-label="Close drawer" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <input type="hidden" id="edit-student-index" value="-1">
+
+        <div class="flex flex-col gap-1.5">
+          <label for="stu-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Student Name</label>
+          <input id="stu-name" type="text" required placeholder="e.g., Aarav Sharma" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="stu-roll" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Roll / ID</label>
+          <input id="stu-roll" type="text" required placeholder="e.g., VIA-26-109" class="rounded border border-outline-strong text-body-md font-mono bg-surface-card text-on-surface px-3 py-2">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="stu-batch" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Class / Batch</label>
+          <select id="stu-batch" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+            <option value="Class 5–12 Schooling + Coaching">Class 5–12 Schooling + Coaching</option>
+            <option value="Medical">Medical</option>
+            <option value="Non-Medical">Non-Medical</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Humanities">Humanities</option>
+            <option value="JEE">JEE</option>
+            <option value="NEET">NEET</option>
+            <option value="CUET">CUET</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="stu-contact" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Parent Contact</label>
+          <input id="stu-contact" type="text" required placeholder="+91 98120 44110" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2 tabular-nums">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="stu-fee" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Fee Status</label>
+          <select id="stu-fee" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="stu-score" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Result / Score Highlight</label>
+          <input id="stu-score" type="text" placeholder="e.g., 99.4%ile Mock Test 4" class="rounded border border-outline-strong text-body-md bg-surface-card text-on-surface px-3 py-2">
+        </div>
+
+        <div class="pt-4 mt-2 border-t border-outline flex items-center justify-end gap-3">
+          <button type="button" onclick="closeStudentDrawer()" class="px-4 py-2 rounded border border-outline text-on-surface font-label text-label-lg hover:bg-surface">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="3be1a0401c5b8567===../../images/campus_building.jpg|||479826b3fdcf6427===../../images/science_lab.jpg|||7036c261f31b6a48===../../images/award_ceremony.jpg|||d858c293b198f13c===../../images/topper_aarav.jpg|||f2a0ad498ac70021===../../images/topper_ananya.jpg|||46551155597dd5a9===../../images/topper_rohan.jpg|||d858c293b198f13c===../../images/topper_aarav.jpg">
+    // Initial Data
+    const studentsData = [
+      { roll: 'VIA-26-101', name: 'Aarav Sharma', batch: 'Non-Medical', contact: '+91 98120 44102', fee: 'Paid', score: '99.4%ile JEE Mock' },
+      { roll: 'VIA-26-102', name: 'Ananya Verma', batch: 'Medical', contact: '+91 94160 88219', fee: 'Paid', score: '685 / 720 NEET Test' },
+      { roll: 'VIA-26-103', name: 'Ishaan Malik', batch: 'Class 5–12 Schooling + Coaching', contact: '+91 98960 11204', fee: 'Pending', score: '96.2% Half-Yearly' },
+      { roll: 'VIA-26-104', name: 'Diya Sangwan', batch: 'Commerce', contact: '+91 97281 55390', fee: 'Overdue', score: '94.8% Accountancy' },
+      { roll: 'VIA-26-105', name: 'Rohan Bishnoi', batch: 'JEE', contact: '+91 94662 31094', fee: 'Paid', score: 'AIR 412 Practice Series' },
+      { roll: 'VIA-26-106', name: 'Meera Hooda', batch: 'CUET', contact: '+91 98131 70412', fee: 'Paid', score: '788 / 800 Mock' },
+      { roll: 'VIA-26-107', name: 'Kabir Poonia', batch: 'Humanities', contact: '+91 99911 24501', fee: 'Pending', score: '95.0% Pol. Science' }
+    ];
+
+    const coursesData = [
+      { id: 1, name: 'JEE Main + Advanced Integrated', stream: 'Non-Medical / JEE', duration: '2 Years', fee: 112000, timings: '08:00 AM – 01:30 PM', published: true },
+      { id: 2, name: 'NEET UG Target Batch', stream: 'Medical / NEET', duration: '1 Year', fee: 88000, timings: '09:00 AM – 02:30 PM', published: true },
+      { id: 3, name: 'Class 5–10 Foundation + Schooling', stream: 'Foundation (5–10)', duration: 'Foundation', fee: 48000, timings: '03:30 PM – 06:00 PM', published: true },
+      { id: 4, name: 'Class 11–12 Commerce + CUET', stream: 'Commerce', duration: '1 Year', fee: 54000, timings: '04:00 PM – 06:30 PM', published: true },
+      { id: 5, name: 'CUET Humanities Crash Course', stream: 'Humanities', duration: '6 Months', fee: 24500, timings: '04:30 PM – 06:30 PM', published: false }
+    ];
+
+    const galleryData = [
+      { title: 'VIA Sector-4 Campus Facade', tag: 'Campus', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA_k_-47Gs2_mxv275EJBbud1qRzd62ENNo2GaH9F7ln8osJcaZZbi3QkZ-Pyxxv2tQ0xPf1q95YNWihW0Hv3qGBiLSZKKqZEXw1NrbYE5sqplXhzXKIFjI4Poq9wuJqArVxMfKmmvlWze12A6p4RL3qUaLmBk0PJ8J6A1gF1LVS_c7CLDDig2Ea3C9BzoT2RWpdaC744PzTdyomxl_mik3ilEOrUM7vdXdA71ZE7rraEsTC2RZYtH4_w' },
+      { title: 'Physics & Chemistry Practical Lab', tag: 'Labs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7QVIMImZowe8PGyBMm2Ot-ZJrwUS4xBWQT6hJMHUvNTJsGxdO61IoGApphL2W6RZ9VJQ9NRPow1f6KLoMSQSgqbB-WNzNDGD9-KRvSdmPS_It60w8D4y_UPp-ZwjrsNOH6BKdQ5B65-9X3uBrZQ-f74emE3zJ1P4wlmZbB8IlZU-VilBjCxO3NjThJOSQH9fMIJuBx4K34n1TJguTVBZiMuvuYXFS1ODgkp9eJrESD6PI3Aw' },
+      { title: 'Annual Rankers Felicitation 2026', tag: 'Events', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNt7MjNFls92ohikqX_pxyYn_GltOahkQWlmJKS68uDj1HCeh313EbbTFlDZ2U3xn-tT-Y_iTqlwI8UkWDPrT71UVvsEdI37qATiRHl26QJWRxvmtgYCumMlu4zbcEvqH5abm8r7FlHLJLD3aWh3_-no28J7-X_GsUuLq8m14U8DcXkORaY5qwo1JE6LBZ8ZYjEq2rO70RG0o4YGDW3wADYRNXzQzqh4b4BWoKLR8BiP9E7uW5OZ5y' }
+    ];
+
+    const toppersData = [
+      { name: 'Aarav Sharma', badge: 'JEE Main 99.4%ile', year: '2026 Batch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkGr2QRYTMEU73M9317h9ktko3ldMkn8BDW4AJXN14J4WJHKckOWNl8-DBBrd_biOozFtmN88a6InjmrLwAqmhFgQgeuKilxfRo55YmNXUAHI8pQ1c-qr1hz-oF2YUS_q4RZk7bT_QhqmGN2SF5ye-6qh7Jf-nJg59m9zNUHncDApR-PZvdcHBQQfY-cADqVX9BdptJzVrQeh89VXAEWSS8OC4Oo2g2pGil2WjC65PiXALtpbZ' },
+      { name: 'Ananya Verma', badge: 'NEET 685 / 720', year: '2026 Batch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqzb3F2425zoirrYmXcAnmKH8FgwHGEbNZmQDRTipfq_-UYtS5d8BORaTBx3u25_FfLfMo1HT3_lsYF2_9ryLROvrK_X9EAAliPjumw5H9-HarIuLwbCUuGyzcN3cNQ5RiIaQ9d5vI808rm4h5oTAstwOBz5wW-HUIihnQv02eb5b17_mtd4ZpP7_Zctkk5omhyRe_jczp4-1VsQat__gfyYrkPcqqia5wzUZ8G9Gq7slC3wx2JQ' },
+      { name: 'Rohan Bishnoi', badge: 'CBSE 98.6% Class 12', year: '2026 Batch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBRZT-nAOJ5oBYyxP2E_YzE-KzOkd_-eR3nJpDhMqaPCgAgKbwsx0h99FBx1BBiF-tDlwZP8Kk-qo4-EFfNm65yNHnEU7uiYpHGD6-jrKxFbaV9VZUB9bkSTX9tOjjeuPx6qMpli-fyce_qwtaZ5-RoPMETTX4OWV8oh3497qi_YAflnhQMH1r2eVDLysIh9Ra4idGHt5kZ7HHfIj0WIYVb6mWMRqTQ0h5LuTcjrc0yM_BK-0SS' }
+    ];
+
+    const sectionMeta = {
+      overview: { title: 'Overview', subtitle: 'Academic operations and website content summary for VIA, Hisar' },
+      students: { title: 'Students Manager', subtitle: 'Directory, batch assignments, fee tracking, and score highlights' },
+      courses: { title: 'Courses & Fee Manager', subtitle: 'Manage course catalog, INR fees, batch timings, and website status' },
+      director: { title: "Director's Message & Profile", subtitle: 'Update leadership portrait, headline quote, and welcome message' },
+      gallery: { title: 'Gallery & Selections Manager', subtitle: 'Curate campus photography and featured topper results' },
+      brochure: { title: 'Brochure Manager', subtitle: 'Upload and manage the live PDF prospectus for website visitors' },
+      contact: { title: 'Contact & Map Settings', subtitle: 'Institute phone numbers, Hisar address, and Google Maps link' }
+    };
+
+    function switchSection(sectionId) {
+      document.querySelectorAll('.dashboard-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.dashboard-section').forEach(el => el.classList.remove('flex'));
+      const target = document.getElementById('section-' + sectionId);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-secondary-container', 'hover:bg-secondary-container', 'hover:text-on-secondary');
+        } else {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('text-on-secondary-container', 'hover:bg-secondary-container', 'hover:text-on-secondary');
+        }
+      });
+
+      const meta = sectionMeta[sectionId];
+      if (meta) {
+        document.getElementById('page-title').textContent = meta.title;
+        document.getElementById('page-subtitle').textContent = meta.subtitle;
+      }
+      toggleMobileSidebar(false);
+    }
+
+    function toggleMobileSidebar(open) {
+      const rail = document.getElementById('sidebar-rail');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        rail.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        rail.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3500);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    function feeBadgeHtml(status) {
+      if (status === 'Paid') {
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Paid</span>';
+      }
+      if (status === 'Pending') {
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Pending</span>';
+      }
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Overdue</span>';
+    }
+
+    function filterStudents() {
+      const query = (document.getElementById('student-search').value || '').toLowerCase();
+      const batchFilter = document.getElementById('student-batch-filter').value;
+      const feeFilter = document.getElementById('student-fee-filter').value;
+      const tbody = document.getElementById('students-tbody');
+
+      const rows = studentsData
+        .map((s, idx) => ({ ...s, idx }))
+        .filter(s => {
+          const matchQ = s.name.toLowerCase().includes(query) || s.roll.toLowerCase().includes(query);
+          const matchB = batchFilter === 'all' || s.batch === batchFilter;
+          const matchF = feeFilter === 'all' || s.fee === feeFilter;
+          return matchQ && matchB && matchF;
+        });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center font-body text-body-md text-on-surface-variant">No students match the selected filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(s => `
+        <tr class="hover:bg-surface transition-colors duration-state-change">
+          <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">${s.roll}</td>
+          <td class="px-4 py-3 font-body text-body-md text-on-surface font-semibold">${s.name}</td>
+          <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">${s.batch}</td>
+          <td class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">${s.contact}</td>
+          <td class="px-4 py-3">${feeBadgeHtml(s.fee)}</td>
+          <td class="px-4 py-3 font-body text-body-sm text-on-surface">${s.score || '—'}</td>
+          <td class="px-4 py-3 text-right">
+            <button type="button" onclick="openStudentDrawer(${s.idx})" class="font-label text-label-sm text-primary hover:underline">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openStudentDrawer(idx = -1) {
+      document.getElementById('edit-student-index').value = idx;
+      if (idx >= 0) {
+        const s = studentsData[idx];
+        document.getElementById('drawer-title').textContent = 'Edit Student';
+        document.getElementById('stu-name').value = s.name;
+        document.getElementById('stu-roll').value = s.roll;
+        document.getElementById('stu-batch').value = s.batch;
+        document.getElementById('stu-contact').value = s.contact;
+        document.getElementById('stu-fee').value = s.fee;
+        document.getElementById('stu-score').value = s.score;
+      } else {
+        document.getElementById('drawer-title').textContent = 'Add Student';
+        document.getElementById('student-form').reset();
+        document.getElementById('stu-roll').value = 'VIA-26-' + (101 + studentsData.length);
+      }
+      document.getElementById('student-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeStudentDrawer() {
+      document.getElementById('student-drawer-backdrop').classList.add('hidden');
+    }
+
+    function saveStudent(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('edit-student-index').value, 10);
+      const record = {
+        name: document.getElementById('stu-name').value.trim(),
+        roll: document.getElementById('stu-roll').value.trim(),
+        batch: document.getElementById('stu-batch').value,
+        contact: document.getElementById('stu-contact').value.trim(),
+        fee: document.getElementById('stu-fee').value,
+        score: document.getElementById('stu-score').value.trim()
+      };
+      if (idx >= 0) {
+        studentsData[idx] = record;
+        showToast('Updated student record for ' + record.name);
+      } else {
+        studentsData.unshift(record);
+        showToast('Added ' + record.name + ' to Students Directory');
+      }
+      closeStudentDrawer();
+      filterStudents();
+    }
+
+    function renderCourses() {
+      const tbody = document.getElementById('courses-tbody');
+      tbody.innerHTML = coursesData.map((c, idx) => `
+        <tr class="hover:bg-surface transition-colors duration-state-change">
+          <td class="px-4 py-3">
+            <p class="font-body text-body-md text-on-surface font-semibold">${c.name}</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">${c.timings}</p>
+          </td>
+          <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">${c.stream}</td>
+          <td class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">${c.duration}</td>
+          <td class="px-4 py-3 font-body text-body-md text-on-surface font-semibold tabular-nums">₹${c.fee.toLocaleString('en-IN')}</td>
+          <td class="px-4 py-3">
+            <button type="button" onclick="toggleCourseStatus(${idx})" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ${c.published ? 'bg-primary-container text-on-primary-container' : 'bg-accent-container text-on-accent-container'}">
+              ${c.published ? 'Published' : 'Draft'}
+            </button>
+          </td>
+          <td class="px-4 py-3 text-right">
+            <button type="button" onclick="editCourse(${idx})" class="font-label text-label-sm text-primary hover:underline">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleCourseStatus(idx) {
+      coursesData[idx].published = !coursesData[idx].published;
+      renderCourses();
+      showToast(coursesData[idx].name + (coursesData[idx].published ? ' published to website' : ' moved to draft'));
+    }
+
+    function editCourse(idx) {
+      const c = coursesData[idx];
+      document.getElementById('course-id').value = idx;
+      document.getElementById('course-name').value = c.name;
+      document.getElementById('course-stream').value = c.stream;
+      document.getElementById('course-duration').value = c.duration;
+      document.getElementById('course-fee').value = c.fee;
+      document.getElementById('course-timings').value = c.timings;
+      document.getElementById('course-published').checked = c.published;
+    }
+
+    function resetCourseForm() {
+      document.getElementById('course-id').value = '';
+      document.getElementById('course-form').reset();
+      document.getElementById('course-published').checked = true;
+    }
+
+    function saveCourse(e) {
+      e.preventDefault();
+      const idxStr = document.getElementById('course-id').value;
+      const item = {
+        id: Date.now(),
+        name: document.getElementById('course-name').value.trim(),
+        stream: document.getElementById('course-stream').value,
+        duration: document.getElementById('course-duration').value,
+        fee: parseInt(document.getElementById('course-fee').value, 10) || 0,
+        timings: document.getElementById('course-timings').value.trim(),
+        published: document.getElementById('course-published').checked
+      };
+      if (idxStr !== '') {
+        coursesData[parseInt(idxStr, 10)] = item;
+        showToast('Updated course "' + item.name + '"');
+      } else {
+        coursesData.unshift(item);
+        showToast('Added course "' + item.name + '"');
+      }
+      resetCourseForm();
+      renderCourses();
+    }
+
+    function switchGalleryTab(tab) {
+      const photosPanel = document.getElementById('panel-gallery-photos');
+      const toppersPanel = document.getElementById('panel-gallery-toppers');
+      const btnPhotos = document.getElementById('tab-btn-gallery');
+      const btnToppers = document.getElementById('tab-btn-toppers');
+
+      if (tab === 'photos') {
+        photosPanel.classList.remove('hidden');
+        photosPanel.classList.add('flex');
+        toppersPanel.classList.add('hidden');
+        toppersPanel.classList.remove('flex');
+        btnPhotos.classList.add('bg-primary', 'text-on-primary');
+        btnPhotos.classList.remove('text-on-surface-variant');
+        btnToppers.classList.remove('bg-primary', 'text-on-primary');
+        btnToppers.classList.add('text-on-surface-variant');
+      } else {
+        toppersPanel.classList.remove('hidden');
+        toppersPanel.classList.add('flex');
+        photosPanel.classList.add('hidden');
+        photosPanel.classList.remove('flex');
+        btnToppers.classList.add('bg-primary', 'text-on-primary');
+        btnToppers.classList.remove('text-on-surface-variant');
+        btnPhotos.classList.remove('bg-primary', 'text-on-primary');
+        btnPhotos.classList.add('text-on-surface-variant');
+      }
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = galleryData.map((g, idx) => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div>
+            <div class="aspect-[4/3] w-full bg-surface overflow-hidden">
+              <img src="${g.img}" alt="${g.title}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex flex-col gap-1.5">
+              <span class="self-start inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">${g.tag}</span>
+              <h4 class="font-title text-title-md text-on-surface">${g.title}</h4>
+            </div>
+          </div>
+          <footer class="px-4 py-3 border-t border-outline flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveGallery(${idx}, -1)" aria-label="Move photo left" class="p-1.5 rounded border border-outline text-on-surface-variant hover:bg-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              </button>
+              <button type="button" onclick="moveGallery(${idx}, 1)" aria-label="Move photo right" class="p-1.5 rounded border border-outline text-on-surface-variant hover:bg-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+            <button type="button" onclick="deleteGallery(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-error hover:bg-error-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+              <span>Delete</span>
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function moveGallery(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= galleryData.length) return;
+      const tmp = galleryData[idx];
+      galleryData[idx] = galleryData[target];
+      galleryData[target] = tmp;
+      renderGallery();
+      showToast('Gallery display order updated');
+    }
+
+    function deleteGallery(idx) {
+      galleryData.splice(idx, 1);
+      renderGallery();
+      showToast('Photo removed from gallery');
+    }
+
+    function renderToppers() {
+      const grid = document.getElementById('toppers-grid');
+      grid.innerHTML = toppersData.map((t, idx) => `
+        <article class="bg-surface-card border border-outline rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center gap-4">
+            <img src="${t.img}" alt="${t.name}" class="w-16 h-16 rounded-full object-cover border border-outline shrink-0">
+            <div class="min-w-0 flex flex-col gap-1">
+              <h4 class="font-title text-title-md text-on-surface truncate">${t.name}</h4>
+              <span class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">${t.badge}</span>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">${t.year}</p>
+            </div>
+          </div>
+          <footer class="pt-3 border-t border-outline flex items-center justify-end gap-2">
+            <button type="button" onclick="toppersData.splice(${idx}, 1); renderToppers(); showToast('Topper removed from website');" class="px-3 py-1 rounded text-error hover:bg-error-container font-label text-label-sm">Remove</button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function addTopper(e) {
+      e.preventDefault();
+      const name = document.getElementById('topper-name').value.trim();
+      const badge = document.getElementById('topper-badge').value.trim();
+      const year = document.getElementById('topper-year').value.trim();
+      toppersData.unshift({ name, badge, year, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkGr2QRYTMEU73M9317h9ktko3ldMkn8BDW4AJXN14J4WJHKckOWNl8-DBBrd_biOozFtmN88a6InjmrLwAqmhFgQgeuKilxfRo55YmNXUAHI8pQ1c-qr1hz-oF2YUS_q4RZk7bT_QhqmGN2SF5ye-6qh7Jf-nJg59m9zNUHncDApR-PZvdcHBQQfY-cADqVX9BdptJzVrQeh89VXAEWSS8OC4Oo2g2pGil2WjC65PiXALtpbZ' });
+      e.target.reset();
+      document.getElementById('topper-year').value = '2026 Batch';
+      renderToppers();
+      showToast('Published topper ' + name + ' to Selections');
+    }
+
+    function previewImage(input, imgId, toastMsg) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          document.getElementById(imgId).src = e.target.result;
+          showToast(toastMsg);
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function handleBrochureUpload(input) {
+      if (input.files && input.files[0]) {
+        const f = input.files[0];
+        document.getElementById('brochure-filename').textContent = f.name;
+        document.getElementById('brochure-size').textContent = (f.size / (1024 * 1024)).toFixed(1) + ' MB';
+        document.getElementById('brochure-date').textContent = '09 Dec 2026';
+        showToast('Uploaded ' + f.name + ' as live prospectus');
+      }
+    }
+
+    // Initialize Views
+    filterStudents();
+    renderCourses();
+    renderGallery();
+    renderToppers();
+  </script>
+
+
+</body></html>
